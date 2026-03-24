@@ -1,254 +1,629 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../../i18n/translations';
+import { projects } from '../../i18n/projects';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const stats = [
-  { number: 10000, suffix: "+", label: t('home.stats.sqm') },
-  { number: 12, suffix: "+", label: t('home.stats.projects') },
-  { number: 150, suffix: "+", label: t('home.stats.million') },
-  { number: 100, suffix: "%", label: t('home.stats.satisfaction') }
-];
+const featuredProjects = projects[lang].slice(0, 6);
 
 const services = [
-  {
-    title: t('home.services.factory'),
-    titleEn: "Factory & Warehouse",
-    description: t('home.services.factoryDesc')
-  },
-  {
-    title: t('home.services.commercial'),
-    titleEn: "Commercial Building",
-    description: t('home.services.commercialDesc')
-  },
-  {
-    title: t('home.services.residential'),
-    titleEn: "Residential",
-    description: t('home.services.residentialDesc')
-  }
+  { icon: 'building-2', title: t('home.services.building'), desc: t('home.services.buildingDesc') },
+  { icon: 'home', title: t('home.services.residential'), desc: t('home.services.residentialDesc') },
+  { icon: 'warehouse', title: t('home.services.factory'), desc: t('home.services.factoryDesc') },
+  { icon: 'hard-hat', title: t('home.services.civil'), desc: t('home.services.civilDesc') },
 ];
+
+const whyUs = [
+  { icon: 'shield-check', title: t('home.whyUs.experience'), desc: t('home.whyUs.experienceDesc') },
+  { icon: 'award', title: t('home.whyUs.standards'), desc: t('home.whyUs.standardsDesc') },
+  { icon: 'users', title: t('home.whyUs.professional'), desc: t('home.whyUs.professionalDesc') },
+  { icon: 'clock', title: t('home.whyUs.onTime'), desc: t('home.whyUs.onTimeDesc') },
+];
+
+const projectImages: Record<string, string> = {
+  'Fiber Optic Cable Factory': '/src/assets/fiber-optic-cable-factory.png',
+  'Water Bottling Plant': '/src/assets/water-bottling-plant.png',
+  'Machine Shop': '/src/assets/machine-shop.png',
+  'FMT Warehouse': '/src/assets/fmt-warehouse.png',
+  'HTD Warehouse': '/src/assets/htd-warehouse.png',
+  'Q House Rama 5 Residence': '/src/assets/q-house-rama-5-residence.png',
+};
 ---
 
 <Layout title={t('home.title')}>
+  <!-- Hero Section with Carousel -->
   <section class="hero">
-    <div class="container">
-      <div class="hero-content">
-        <h1>{t('home.hero.title')}</h1>
-        <p class="hero-tagline">{t('home.hero.tagline')}</p>
-        <p class="hero-description">{t('home.hero.description')}</p>
-        <div class="hero-buttons">
-          <a href={getLocalizedPath('/portfolio', lang)} class="btn">{t('home.hero.viewWork')}</a>
-          <a href={getLocalizedPath('/contact', lang)} class="btn btn-outline">{t('home.hero.contactUs')}</a>
+    <div class="swiper hero-swiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="hero-slide">
+            <div class="hero-text">
+              <h1>{t('home.hero.title')}</h1>
+              <p class="hero-tagline">{t('home.hero.tagline')}</p>
+              <div class="hero-buttons">
+                <a href={getLocalizedPath('/about', lang)} class="btn btn-primary">{t('home.hero.viewWork')}</a>
+                <a href={getLocalizedPath('/contact', lang)} class="btn btn-outline-white">{t('home.hero.contactUs')}</a>
+              </div>
+            </div>
+            <div class="hero-image">
+              <img src="/src/assets/fiber-optic-cable-factory.png" alt="Construction project" loading="eager" />
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="hero-slide">
+            <div class="hero-text">
+              <h1>{t('home.hero.title')}</h1>
+              <p class="hero-tagline">{t('home.hero.tagline')}</p>
+              <div class="hero-buttons">
+                <a href={getLocalizedPath('/about', lang)} class="btn btn-primary">{t('home.hero.viewWork')}</a>
+                <a href={getLocalizedPath('/contact', lang)} class="btn btn-outline-white">{t('home.hero.contactUs')}</a>
+              </div>
+            </div>
+            <div class="hero-image">
+              <img src="/src/assets/fmt-warehouse.png" alt="Warehouse construction" loading="lazy" />
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="hero-slide">
+            <div class="hero-text">
+              <h1>{t('home.hero.title')}</h1>
+              <p class="hero-tagline">{t('home.hero.tagline')}</p>
+              <div class="hero-buttons">
+                <a href={getLocalizedPath('/about', lang)} class="btn btn-primary">{t('home.hero.viewWork')}</a>
+                <a href={getLocalizedPath('/contact', lang)} class="btn btn-outline-white">{t('home.hero.contactUs')}</a>
+              </div>
+            </div>
+            <div class="hero-image">
+              <img src="/src/assets/four-story-building-and-warehouses.png" alt="Building construction" loading="lazy" />
+            </div>
+          </div>
         </div>
       </div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-pagination"></div>
     </div>
   </section>
 
-  <section class="stats">
+  <!-- About & Services Section -->
+  <section class="about-services">
     <div class="container">
-      <div class="stats-grid" data-stagger>
-        {stats.map((stat) => (
-          <div class="stat-item" data-animate>
-            <span class="stat-number" data-count={stat.number} data-suffix={stat.suffix}>0</span>
-            <span class="stat-label">{stat.label}</span>
-          </div>
-        ))}
+      <div class="about-header" data-animate>
+        <span class="section-label">{t('home.about.label')}</span>
+        <h2 class="section-title">{t('home.about.title')}</h2>
+        <p class="about-desc">{t('home.about.description')}</p>
       </div>
-    </div>
-  </section>
 
-  <section class="services section">
-    <div class="container">
-      <h2 class="section-title" data-animate>{t('home.services.title')}</h2>
-      <p class="section-subtitle" data-animate>{t('home.services.subtitle')}</p>
+      <h3 class="services-heading" data-animate>{t('home.services.title')}</h3>
       <div class="services-grid" data-stagger>
         {services.map((service) => (
           <div class="service-card" data-animate>
-            <h3>{service.title}</h3>
-            <span class="service-title-en">{service.titleEn}</span>
-            <p>{service.description}</p>
+            <div class="service-icon">
+              <svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                {service.icon === 'building-2' && <><rect width="8" x="2" y="6" height="18" rx="1"/><rect width="8" x="14" y="2" height="22" rx="1"/><path d="M6 10h0"/><path d="M6 14h0"/><path d="M6 18h0"/><path d="M18 6h0"/><path d="M18 10h0"/><path d="M18 14h0"/><path d="M18 18h0"/></>}
+                {service.icon === 'home' && <><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></>}
+                {service.icon === 'warehouse' && <><path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/></>}
+                {service.icon === 'hard-hat' && <><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 15V6.5a3.5 3.5 0 0 1 7 0v0"/><path d="M7 15v-2a6 6 0 0 1 12 0v2"/></>}
+              </svg>
+            </div>
+            <h4>{service.title}</h4>
+            <p>{service.desc}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="cta">
+  <!-- Why Choose Us Section -->
+  <section class="why-us">
     <div class="container">
-      <div class="cta-content" data-animate>
-        <h2>{t('home.cta.title')}</h2>
-        <p>{t('home.cta.subtitle')}</p>
-        <a href={getLocalizedPath('/contact', lang)} class="btn">{t('home.cta.button')}</a>
+      <div class="why-header" data-animate>
+        <span class="section-label">{t('home.whyUs.label')}</span>
+        <h2 class="section-title">{t('home.whyUs.title')}</h2>
       </div>
+      <div class="features-grid" data-stagger>
+        {whyUs.map((item) => (
+          <div class="feature-card" data-animate>
+            <div class="feature-icon">
+              <svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                {item.icon === 'shield-check' && <><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></>}
+                {item.icon === 'award' && <><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></>}
+                {item.icon === 'users' && <><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></>}
+                {item.icon === 'clock' && <><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>}
+              </svg>
+            </div>
+            <h4>{item.title}</h4>
+            <p>{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Portfolio Section -->
+  <section class="projects-section">
+    <div class="container">
+      <div class="projects-header" data-animate>
+        <span class="section-label">{t('home.projects.label')}</span>
+        <h2 class="section-title">{t('home.projects.title')}</h2>
+        <p class="projects-desc">{t('home.projects.description')}</p>
+      </div>
+      <div class="projects-grid" data-stagger>
+        {featuredProjects.map((project) => (
+          <div class="project-card" data-animate>
+            <div class="project-image">
+              {project.hasImage && projectImages[project.title] && (
+                <img src={projectImages[project.title]} alt={project.title} loading="lazy" />
+              )}
+            </div>
+            <div class="project-info">
+              <h4>{project.title}</h4>
+              <p class="project-location">{project.location}</p>
+              <p class="project-value">{t('portfolio.value')}: {project.value} | {t('portfolio.area')} {project.area}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="projects-cta" data-animate>
+        <a href={getLocalizedPath('/portfolio', lang)} class="btn btn-primary">{t('home.projects.viewAll')}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Section -->
+  <section class="final-cta">
+    <div class="container">
+      <h2 data-animate>{t('home.cta.title')}</h2>
+      <p class="cta-subtitle" data-animate>{t('home.cta.subtitle')}</p>
+      <div class="cta-buttons" data-animate>
+        <a href={getLocalizedPath('/contact', lang)} class="btn btn-white">{t('home.cta.contact')}</a>
+        <a href="tel:0939343554" class="btn btn-outline-white">{t('home.cta.call')}</a>
+      </div>
+      <a href="https://line.me/ti/p/~0939343554" target="_blank" rel="noopener noreferrer" class="cta-line" data-animate>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.271.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        {t('home.cta.line')}
+      </a>
     </div>
   </section>
 </Layout>
 
 <style>
   .hero {
-    background-color: var(--color-primary);
+    background-color: var(--color-bg-dark);
     color: var(--color-white);
-    padding: 6rem 0;
   }
 
-  .hero-content {
-    max-width: 700px;
+  .hero-slide {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 3rem;
+    min-height: 700px;
   }
 
-  .hero h1 {
+  .hero-text {
+    flex: 1;
+    padding-top: 5rem;
+  }
+
+  .hero-text h1 {
+    font-family: var(--font-heading);
     font-size: 3rem;
-    font-weight: 700;
-    line-height: 1.15;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
     margin-bottom: 1.5rem;
-    letter-spacing: 0.02em;
+    white-space: pre-line;
   }
 
   .hero-tagline {
-    font-size: 1.25rem;
-    opacity: 0.95;
-    margin-bottom: 1rem;
-    line-height: 1.6;
-    font-weight: 500;
-  }
-
-  .hero-description {
     font-size: 1rem;
-    opacity: 0.85;
+    opacity: 0.8;
+    line-height: 1.6;
     margin-bottom: 2rem;
-    line-height: 1.7;
+    max-width: 500px;
   }
 
-  .hero-buttons {
-    display: flex;
-    gap: 1rem;
+  .hero-buttons { display: flex; gap: 1rem; }
+
+  .hero-image {
+    flex: 0 0 560px;
+    height: 420px;
+    overflow: hidden;
+    padding-top: 5rem;
   }
 
-  .hero .btn {
-    background-color: var(--color-white);
-    color: var(--color-primary);
+  .hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
-  .hero .btn:hover {
-    background-color: var(--color-bg-alt);
-  }
-
-  .hero .btn-outline {
-    background-color: transparent;
-    border-color: var(--color-white);
+  .btn-primary {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: var(--color-primary);
     color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
   }
 
-  .hero .btn-outline:hover {
+  .btn-primary:hover { background-color: var(--color-primary-dark); }
+
+  .btn-outline-white {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: transparent;
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    border: 2px solid var(--color-white);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-outline-white:hover {
+    background-color: var(--color-white);
+    color: var(--color-bg-dark);
+  }
+
+  .btn-white {
+    display: inline-block;
+    padding: 1rem 2rem;
     background-color: var(--color-white);
     color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
   }
 
-  .stats {
-    background-color: var(--color-white);
-    padding: 3rem 0;
-    border-bottom: 1px solid var(--color-border);
+  .btn-white:hover { opacity: 0.9; }
+
+  .hero-swiper { width: 100%; }
+
+  .hero :global(.swiper-button-prev),
+  .hero :global(.swiper-button-next) {
+    color: var(--color-white);
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.13);
+    border-radius: 50%;
   }
 
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
-    text-align: center;
+  .hero :global(.swiper-button-prev)::after,
+  .hero :global(.swiper-button-next)::after { font-size: 18px; }
+
+  .hero :global(.swiper-pagination-bullet) {
+    background: var(--color-white);
+    opacity: 0.4;
+    width: 10px;
+    height: 10px;
   }
 
-  .stat-item {
-    display: flex;
-    flex-direction: column;
-  }
+  .hero :global(.swiper-pagination-bullet-active) { opacity: 1; }
 
-  .stat-number {
-    font-size: 2.5rem;
+  .section-label {
+    display: inline-block;
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
     font-weight: 600;
     color: var(--color-primary);
-    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
   }
 
-  .stat-label {
-    font-size: 0.875rem;
+  .about-services {
+    padding: 5rem 0;
+    background-color: var(--color-white);
+  }
+
+  .about-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 3rem;
+  }
+
+  .about-desc {
+    font-size: 1rem;
     color: var(--color-text-light);
+    line-height: 1.7;
+    margin-top: 1rem;
+  }
+
+  .services-heading {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 2rem;
   }
 
   .services-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 1.5rem;
-    margin-top: 3rem;
   }
 
   .service-card {
-    background-color: var(--color-white);
-    padding: 2rem;
+    background: var(--color-white);
     border: 1px solid var(--color-border);
+    padding: 2rem;
+    transition: box-shadow 0.2s ease;
   }
 
-  .service-card h3 {
+  .service-card:hover { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); }
+
+  .service-icon {
+    width: 56px;
+    height: 56px;
+    background-color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+  }
+
+  .service-icon .icon { color: var(--color-white); }
+
+  .service-card h4 {
+    font-family: var(--font-heading);
     font-size: 1.25rem;
     font-weight: 600;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.5rem;
     color: var(--color-text);
   }
 
-  .service-title-en {
-    display: block;
-    font-size: 0.8125rem;
-    color: var(--color-primary);
-    margin-bottom: 0.75rem;
-  }
-
   .service-card p {
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     color: var(--color-text-light);
     line-height: 1.6;
   }
 
-  .cta {
-    background-color: var(--color-bg-alt);
+  .why-us {
     padding: 5rem 0;
+    background-color: var(--color-bg-alt);
   }
 
-  .cta-content {
+  .why-header {
     text-align: center;
-    max-width: 550px;
-    margin: 0 auto;
+    max-width: 700px;
+    margin: 0 auto 3rem;
   }
 
-  .cta h2 {
-    font-size: 2rem;
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .feature-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    padding: 2rem;
+    text-align: center;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .feature-card:hover { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); }
+
+  .feature-icon {
+    width: 56px;
+    height: 56px;
+    background-color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+  }
+
+  .feature-icon .icon { color: var(--color-white); }
+
+  .feature-card h4 {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
     font-weight: 600;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-text);
   }
 
-  .cta p {
+  .feature-card p {
+    font-size: 0.875rem;
     color: var(--color-text-light);
+    line-height: 1.6;
+  }
+
+  .projects-section {
+    padding: 5rem 0;
+    background-color: var(--color-white);
+  }
+
+  .projects-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 3rem;
+  }
+
+  .projects-desc {
+    font-size: 1rem;
+    color: var(--color-text-light);
+    line-height: 1.6;
+    margin-top: 0.5rem;
+  }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+  }
+
+  .project-card:hover { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); }
+
+  .project-image {
+    height: 250px;
+    background-color: var(--color-bg-alt);
+    overflow: hidden;
+  }
+
+  .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .project-card:hover .project-image img { transform: scale(1.05); }
+
+  .project-info { padding: 1.5rem; }
+
+  .project-info h4 {
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.375rem;
+    color: var(--color-text);
+  }
+
+  .project-location {
+    font-size: 0.875rem;
+    color: var(--color-text-light);
+    margin-bottom: 0.375rem;
+  }
+
+  .project-value {
+    font-size: 0.875rem;
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+
+  .projects-cta {
+    text-align: center;
+    margin-top: 3rem;
+  }
+
+  .final-cta {
+    padding: 5rem 0;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    text-align: center;
+  }
+
+  .final-cta h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 1rem;
+  }
+
+  .cta-subtitle {
+    font-size: 1.125rem;
+    opacity: 0.8;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
     margin-bottom: 1.5rem;
   }
 
-  @media (max-width: 768px) {
-    .hero {
-      padding: 4rem 0;
-    }
+  .cta-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+  }
 
-    .hero h1 {
-      font-size: 2rem;
-    }
+  .cta-line:hover { opacity: 1; }
 
-    .hero-buttons {
-      flex-direction: column;
-    }
-
-    .stats-grid {
+  @media (max-width: 1024px) {
+    .services-grid,
+    .features-grid {
       grid-template-columns: repeat(2, 1fr);
     }
+  }
 
-    .services-grid {
-      grid-template-columns: 1fr;
+  @media (max-width: 768px) {
+    .hero-slide {
+      flex-direction: column;
+      padding: 0 1.5rem;
+      min-height: 600px;
+    }
+
+    .hero-text { padding-top: 6rem; }
+    .hero-text h1 { font-size: 2rem; }
+
+    .hero-image {
+      flex: 0 0 auto;
+      width: 100%;
+      height: 250px;
+      padding-top: 0;
+    }
+
+    .hero-buttons { flex-direction: column; }
+
+    .services-grid,
+    .features-grid { grid-template-columns: 1fr; }
+
+    .projects-grid { grid-template-columns: 1fr; }
+
+    .final-cta h2 { font-size: 1.75rem; }
+
+    .cta-buttons {
+      flex-direction: column;
+      align-items: center;
     }
   }
 </style>
+
+<script>
+  import Swiper from 'swiper';
+  import { Navigation, Pagination, Autoplay } from 'swiper/modules';
+
+  new Swiper('.hero-swiper', {
+    modules: [Navigation, Pagination, Autoplay],
+    loop: true,
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: false,
+    },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
+  });
+</script>

@@ -34,12 +34,15 @@ const basePath = currentPath.replace(/^\/en/, '') || '/';
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={metaDescription} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
     <title>{title}</title>
   </head>
   <body>
-    <header>
+    <header id="site-header">
       <nav>
-        <a href={getLocalizedPath('/', lang)} class="logo">A.INTER</a>
+        <a href={getLocalizedPath('/', lang)} class="logo">A.Inter Construction</a>
         <button class="hamburger" id="hamburger" aria-label="Toggle menu">
           <span></span>
           <span></span>
@@ -48,11 +51,14 @@ const basePath = currentPath.replace(/^\/en/, '') || '/';
         <div class="nav-right" id="nav-menu">
           <ul class="nav-links">
             <li><a href={getLocalizedPath('/', lang)} class:list={[{ active: basePath === '/' }]}>{t('nav.home')}</a></li>
-            <li><a href={getLocalizedPath('/portfolio', lang)} class:list={[{ active: basePath === '/portfolio' || basePath === '/portfolio/' }]}>{t('nav.portfolio')}</a></li>
             <li><a href={getLocalizedPath('/about', lang)} class:list={[{ active: basePath === '/about' || basePath === '/about/' }]}>{t('nav.about')}</a></li>
+            <li><a href={getLocalizedPath('/portfolio', lang)} class:list={[{ active: basePath === '/portfolio' || basePath === '/portfolio/' }]}>{t('nav.portfolio')}</a></li>
             <li><a href={getLocalizedPath('/contact', lang)} class:list={[{ active: basePath === '/contact' || basePath === '/contact/' }]}>{t('nav.contact')}</a></li>
           </ul>
-          <LanguageSwitcher currentLang={lang} currentPath={currentPath} />
+          <div class="nav-actions">
+            <LanguageSwitcher currentLang={lang} currentPath={currentPath} />
+            <a href={getLocalizedPath('/contact', lang)} class="nav-cta">{t('nav.contact')}</a>
+          </div>
         </div>
       </nav>
     </header>
@@ -62,37 +68,54 @@ const basePath = currentPath.replace(/^\/en/, '') || '/';
     </main>
 
     <footer>
-      <div class="footer-content">
-        <div class="footer-section">
-          <h3>A.INTER CONSTRUCTION</h3>
-          <p>{lang === 'th' ? 'บริษัท เอ.อินเตอร์คอนสตรัคชั่น จำกัด' : 'A.Inter Construction Company Limited'}</p>
-          <p class="tagline">{t('footer.tagline')}</p>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="footer-logo-icon">A</span>
+            <span class="footer-logo-text">A.Inter Construction</span>
+          </div>
+          <p class="footer-desc">{t('footer.description')}</p>
         </div>
-        <div class="footer-section">
-          <h4>{t('footer.contact')}</h4>
-          <p><a href="tel:0939343554">093-934-3554</a></p>
-          <p><a href="tel:0939642478">093-964-2478</a></p>
-          <p>LINE : 093-934-3554</p>
-        </div>
-        <div class="footer-section">
-          <h4>{t('footer.address')}</h4>
-          {lang === 'th' ? (
-            <>
-              <p>25 ซอยนนทบุรี 6 แยก 4</p>
-              <p>ตำบลตลาดขวัญ อำเภอเมือง</p>
-              <p>จังหวัดนนทบุรี 11000</p>
-            </>
-          ) : (
-            <>
-              <p>25 Soi Nonthaburi 6 Yaek 4</p>
-              <p>Talat Khwan, Mueang</p>
-              <p>Nonthaburi 11000, Thailand</p>
-            </>
-          )}
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>{t('footer.services')}</h4>
+            <ul>
+              <li><a href={getLocalizedPath('/about', lang)}>{t('footer.services.building')}</a></li>
+              <li><a href={getLocalizedPath('/about', lang)}>{t('footer.services.residential')}</a></li>
+              <li><a href={getLocalizedPath('/about', lang)}>{t('footer.services.factory')}</a></li>
+              <li><a href={getLocalizedPath('/about', lang)}>{t('footer.services.civil')}</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>{t('footer.company')}</h4>
+            <ul>
+              <li><a href={getLocalizedPath('/about', lang)}>{t('footer.company.about')}</a></li>
+              <li><a href={getLocalizedPath('/portfolio', lang)}>{t('footer.company.portfolio')}</a></li>
+              <li><a href={getLocalizedPath('/contact', lang)}>{t('footer.company.contact')}</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>{t('footer.contactInfo')}</h4>
+            <ul>
+              <li>{lang === 'th' ? 'โทร.' : 'Tel.'} <a href="tel:0939343554">093-934-3554</a></li>
+              <li>{lang === 'th' ? 'โทร.' : 'Tel.'} <a href="tel:0939642478">093-964-2474</a></li>
+              <li>LINE: 093-934-3554</li>
+              {lang === 'th' ? (
+                <li>25 ซอยนนทบุรี 6 แยก 4<br/>ต.ตลาดขวัญ อ.เมือง<br/>จ.นนทบุรี 11000</li>
+              ) : (
+                <li>25 Soi Nonthaburi 6 Yaek 4<br/>Talat Khwan, Mueang<br/>Nonthaburi 11000</li>
+              )}
+            </ul>
+          </div>
         </div>
       </div>
+      <div class="footer-divider"></div>
       <div class="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} A.Inter Construction. All rights reserved.</p>
+        <p>&copy; {new Date().getFullYear()} A.Inter Construction Co., Ltd. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">{t('footer.privacy')}</a>
+          <a href="#">{t('footer.terms')}</a>
+        </div>
       </div>
     </footer>
 
@@ -110,15 +133,20 @@ const basePath = currentPath.replace(/^\/en/, '') || '/';
 
 <style is:global>
   :root {
-    --color-primary: #2D5A3D;
-    --color-primary-light: #4A7C59;
-    --color-primary-dark: #1E3D2A;
-    --color-bg: #FAFBFA;
-    --color-bg-alt: #F0F4F1;
-    --color-text: #1A1A1A;
-    --color-text-light: #666666;
+    --color-primary: #A03020;
+    --color-primary-light: #C04030;
+    --color-primary-dark: #7A2218;
+    --color-bg: #FFFFFF;
+    --color-bg-alt: #F5F5F3;
+    --color-bg-dark: #1A1A1A;
+    --color-text: #0D0D0D;
+    --color-text-light: #5A5A5A;
+    --color-text-muted: #9A9A9A;
     --color-white: #FFFFFF;
-    --color-border: #E0E5E1;
+    --color-border: #E0E0E0;
+    --color-accent-green: #22C55E;
+    --font-heading: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
   }
 
   * {
@@ -128,7 +156,7 @@ const basePath = currentPath.replace(/^\/en/, '') || '/';
   }
 
   html {
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-body);
     scroll-behavior: smooth;
   }
 
@@ -193,6 +221,7 @@ const basePath = currentPath.replace(/^\/en/, '') || '/';
   }
 
   .section-title {
+    font-family: var(--font-heading);
     font-size: 2.25rem;
     font-weight: 600;
     margin-bottom: 1rem;
@@ -206,26 +235,34 @@ const basePath = currentPath.replace(/^\/en/, '') || '/';
   }
 
   header {
-    background-color: var(--color-white);
-    border-bottom: 1px solid var(--color-border);
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    right: 0;
     z-index: 100;
+    background-color: transparent;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  header.scrolled {
+    background-color: var(--color-bg-dark);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
   }
 
   nav {
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
-    padding: 1rem 1.5rem;
+    padding: 1.25rem 3rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
 
   .logo {
-    font-size: 1.25rem;
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
     font-weight: 700;
-    color: var(--color-primary);
+    color: var(--color-white);
     letter-spacing: 0.02em;
   }
 
@@ -247,7 +284,7 @@ const basePath = currentPath.replace(/^\/en/, '') || '/';
     display: block;
     width: 100%;
     height: 2px;
-    background-color: var(--color-text);
+    background-color: var(--color-white);
     transition: all 0.3s ease;
   }
 
@@ -276,14 +313,14 @@ const basePath = currentPath.replace(/^\/en/, '') || '/';
 
   .nav-links a {
     font-size: 0.9375rem;
-    color: var(--color-text-light);
+    color: rgba(255, 255, 255, 0.7);
     transition: color 0.2s ease;
     position: relative;
   }
 
   .nav-links a:hover,
   .nav-links a.active {
-    color: var(--color-primary);
+    color: var(--color-white);
   }
 
   .nav-links a.active::after {
@@ -293,65 +330,153 @@ const basePath = currentPath.replace(/^\/en/, '') || '/';
     left: 0;
     width: 100%;
     height: 2px;
+    background-color: var(--color-white);
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: 1.5rem;
+  }
+
+  .nav-cta {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
     background-color: var(--color-primary);
+    color: var(--color-white) !important;
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+  }
+
+  .nav-cta:hover {
+    background-color: var(--color-primary-dark);
   }
 
   footer {
-    background-color: var(--color-primary-dark);
+    background-color: var(--color-bg-dark);
     color: var(--color-white);
     margin-top: auto;
+    padding: 3.75rem 3rem 1.5rem;
   }
 
-  .footer-content {
-    max-width: 1200px;
+  .footer-top {
+    max-width: 1400px;
     margin: 0 auto;
-    padding: 3rem 1.5rem;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
+    display: flex;
+    gap: 4rem;
+  }
+
+  .footer-brand {
+    flex: 0 0 300px;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .footer-logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+
+  .footer-logo-text {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.125rem;
+  }
+
+  .footer-desc {
+    font-size: 0.875rem;
+    opacity: 0.6;
+    line-height: 1.7;
+    white-space: pre-line;
+  }
+
+  .footer-links {
+    flex: 1;
+    display: flex;
     gap: 3rem;
   }
 
-  .footer-section h3 {
-    font-size: 1.25rem;
-    margin-bottom: 0.5rem;
-    font-weight: 700;
+  .footer-col {
+    flex: 1;
   }
 
-  .footer-section h4 {
-    font-size: 1rem;
-    margin-bottom: 0.75rem;
-    font-weight: 500;
+  .footer-col h4 {
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
   }
 
-  .footer-section p {
-    font-size: 0.875rem;
-    opacity: 0.85;
-    margin-bottom: 0.25rem;
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
-  .footer-section .tagline {
-    margin-top: 0.5rem;
-    opacity: 0.7;
+  .footer-col li {
     font-size: 0.8125rem;
+    opacity: 0.6;
+    line-height: 1.5;
   }
 
-  .footer-section a {
+  .footer-col a {
     transition: opacity 0.2s ease;
   }
 
-  .footer-section a:hover {
+  .footer-col a:hover {
     opacity: 1;
   }
 
+  .footer-divider {
+    max-width: 1400px;
+    margin: 2.5rem auto 1.5rem;
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+
   .footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 1.25rem 1.5rem;
-    text-align: center;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
 
   .footer-bottom p {
-    font-size: 0.8125rem;
-    opacity: 0.7;
+    font-size: 0.75rem;
+    opacity: 0.5;
+  }
+
+  .footer-bottom-links {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .footer-bottom-links a {
+    font-size: 0.75rem;
+    opacity: 0.5;
+    transition: opacity 0.2s ease;
+  }
+
+  .footer-bottom-links a:hover {
+    opacity: 0.8;
   }
 
   /* Floating buttons */
@@ -427,6 +552,10 @@ const basePath = currentPath.replace(/^\/en/, '') || '/';
   }
 
   @media (max-width: 768px) {
+    nav {
+      padding: 1rem 1.5rem;
+    }
+
     .hamburger {
       display: flex;
     }
@@ -437,11 +566,11 @@ const basePath = currentPath.replace(/^\/en/, '') || '/';
       right: -100%;
       width: 280px;
       height: 100vh;
-      background-color: var(--color-white);
+      background-color: var(--color-bg-dark);
       flex-direction: column;
       align-items: flex-start;
       padding: 5rem 2rem 2rem;
-      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
       transition: right 0.3s ease;
       gap: 2rem;
     }
@@ -457,15 +586,38 @@ const basePath = currentPath.replace(/^\/en/, '') || '/';
 
     .nav-links a {
       font-size: 1.125rem;
+      color: rgba(255, 255, 255, 0.7);
     }
 
     .nav-links a.active::after {
       display: none;
     }
 
-    .footer-content {
-      grid-template-columns: 1fr;
+    .nav-actions {
+      margin-left: 0;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .footer-top {
+      flex-direction: column;
       gap: 2rem;
+    }
+
+    .footer-brand {
+      flex: none;
+    }
+
+    .footer-links {
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
     }
   }
 </style>
@@ -497,9 +649,16 @@ const basePath = currentPath.replace(/^\/en/, '') || '/';
     }
   });
 
+  // Header scroll effect
+  const siteHeader = document.getElementById('site-header');
   // Back to top button
   const backToTop = document.getElementById('back-to-top');
   window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      siteHeader?.classList.add('scrolled');
+    } else {
+      siteHeader?.classList.remove('scrolled');
+    }
     if (window.scrollY > 300) {
       backToTop?.classList.add('visible');
     } else {
