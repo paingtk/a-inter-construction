@@ -2,6 +2,9 @@
 import Layout from '../../layouts/Layout.astro';
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../../i18n/translations';
 import { projects } from '../../i18n/projects';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -606,9 +609,6 @@ const projectImages: Record<string, string> = {
 <script>
   import Swiper from 'swiper';
   import { Navigation, Pagination, Autoplay } from 'swiper/modules';
-  import 'swiper/css';
-  import 'swiper/css/navigation';
-  import 'swiper/css/pagination';
 
   new Swiper('.hero-swiper', {
     modules: [Navigation, Pagination, Autoplay],
